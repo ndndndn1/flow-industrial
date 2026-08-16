@@ -2,32 +2,32 @@
   "eventType": "COMPLETE",
   "eventTime": "2026-08-13T00:00:00Z",
   "run": {
-    "runId": "bootstrap-career-industrial",
+    "runId": "bootstrap-flow-industrial",
     "facets": {
-      "career.flowprint": {
-        "traceId": "bootstrap-career-industrial"
+      "flow.flowprint": {
+        "traceId": "bootstrap-flow-industrial"
       }
     }
   },
   "job": {
-    "namespace": "career.modules",
-    "name": "career-industrial"
+    "namespace": "flow.modules",
+    "name": "flow-industrial"
   },
   "inputs": [
     {
-      "namespace": "career",
-      "name": "requirements-v2"
+      "namespace": "flow",
+      "name": "workflow-input"
     }
   ],
   "outputs": [
     {
-      "namespace": "career.modules",
+      "namespace": "flow.modules",
       "name": "telemetry-protocol"
     },
     {
-      "namespace": "career.modules",
+      "namespace": "flow.modules",
       "name": "spc-traceability"
     }
   ],
-  "producer": "https://github.com/ndndndn1/career-industrial"
+  "producer": "https://github.com/ndndndn1/flow-industrial"
 }
