@@ -1,18 +1,130 @@
 {
-  "schema_version": "1.0.0",
-  "repository": "career-industrial",
+  "schema_version": "1.1.0",
+  "package_version": "0.2.0",
+  "repository": "flow-industrial",
   "modules": [
     {
       "id": "telemetry-protocol",
-      "entrypoint": "POST /v1/run"
+      "module_ref": "flow-industrial/telemetry-protocol@0.2.0",
+      "version": "0.2.0",
+      "schema_version": "1.1.0",
+      "entrypoint": "POST /v1/run",
+      "input_ports": {
+        "type": "object",
+        "properties": {
+          "required_fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "samples": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": true
+            }
+          },
+          "protocol": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      },
+      "output_ports": {
+        "type": "object",
+        "properties": {
+          "samples": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": true
+            }
+          },
+          "invalid_indexes": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "protocol": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "samples",
+          "invalid_indexes",
+          "protocol"
+        ]
+      },
+      "schema_hash": "sha256:7a8ff24a013264d665a3b1227f95673f53fa3b1304e123f7545f1e9d9b70bf86"
     },
     {
       "id": "spc-traceability",
-      "entrypoint": "POST /v1/run"
+      "module_ref": "flow-industrial/spc-traceability@0.2.0",
+      "version": "0.2.0",
+      "schema_version": "1.1.0",
+      "entrypoint": "POST /v1/run",
+      "input_ports": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "trace_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": true
+      },
+      "output_ports": {
+        "type": "object",
+        "properties": {
+          "center": {
+            "type": "number"
+          },
+          "ucl": {
+            "type": "number"
+          },
+          "lcl": {
+            "type": "number"
+          },
+          "out_of_control": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "trace_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "center",
+          "ucl",
+          "lcl",
+          "out_of_control",
+          "trace_ids"
+        ]
+      },
+      "schema_hash": "sha256:3ccbf9224030bde894fde84f29fb180f430ad55d82a4d2f731093f6d7c258940"
     }
   ],
   "contracts": {
-    "run": "career-service-core/contracts-core@1.0.0",
+    "run": "flow-service-core/contracts-core@0.2.0",
     "lineage": "OpenLineage 2.0.2"
   },
   "data_policy": "public-safe synthetic inputs only"
